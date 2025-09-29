@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apache-php-deployment
+  labels:
+    app: apache-php
+    region: india
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apache-php
+  template:
+    metadata:
+      labels:
+        app: apache-php
+        region: india
+    spec:
+      containers:
+      - name: apache-php-container
+        image: vimal13/apache-webserver-php
+        ports:
+        - containerPort: 80
